@@ -1,0 +1,3 @@
+AURUM V1 — lokaal onderzoeksdashboard
+Installeer Python 3.11 of 3.12 voor Windows (python.org). Pak de ZIP uit en dubbelklik START.bat. De browser opent localhost:8501. Internet is nodig voor installatie en data. Ververs handmatig via de knop. Stop met Ctrl+C in het terminalvenster.
+Data: Yahoo Finance XAUUSD=X en DX-Y.NYB; FRED DFII10. Beschikbaarheid en vertraging variëren; geen brokerfeed. Bij ontbrekende data geen bevestigd signaal. H4 gebruikt vieruursaggregatie volgens de tijdzone van de bron. Laatste bar wordt conservatief weggelaten. Koersdoel handmatig invullen; stop op 1,5 ATR. Geen transacties, automatische meldingen, nieuwsfilter, backtest of hosting. Niet end-to-end getest met live data. Gebruik uitsluitend voor onderzoek.
