@@ -4,7 +4,7 @@ import yfinance as yf
 import requests
 st.set_page_config(page_title='AURUM',layout='wide')
 st.title('AURUM | Gold Trading Intelligence')
-st.caption('Onderzoeksdashboard • geen orders • indicatieve spotdata, geen brokerfeed')
+st.caption('Onderzoeksdashboard • geen orders • indicatieve goudfuture-data (GC=F, Yahoo), geen brokerfeed')
 @st.cache_data(ttl=60)
 def prices(symbol,period,interval):
     d=yf.Ticker(symbol).history(period=period,interval=interval,auto_adjust=False)
@@ -20,7 +20,7 @@ tf=st.radio('Timeframe',['H1','H4','D1'],horizontal=True,index=1)
 direction=st.radio('Richting',['Long','Short'],horizontal=True)
 s=1 if direction=='Long' else -1
 try:
-    d=prices('XAUUSD=X','60d' if tf!='D1' else '2y','1h' if tf!='D1' else '1d')
+    d=prices('GC=F','60d' if tf!='D1' else '2y','1h' if tf!='D1' else '1d')
     if tf=='H4': d=d.resample('4h').agg({'Open':'first','High':'max','Low':'min','Close':'last'}).dropna()
     st.caption(f'Laatste beschikbare koersbar: {d.index[-1]} • laatste bar kan onvolledig zijn; signalen gebruiken voorgaande bar.')
     d=d.iloc[:-1].copy()
